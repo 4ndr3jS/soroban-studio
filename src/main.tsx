@@ -9,6 +9,7 @@ import './styles/flash.css';
 import './styles/learn.css';
 import './styles/progress.css';
 import './styles/responsive.css';
+import './styles/redesign.css';
 
 applyInitialTheme();
 

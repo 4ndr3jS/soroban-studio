@@ -191,7 +191,7 @@ export function LessonStage({ lesson, completed, onComplete }: LessonStageProps)
                   {timeline.expression} = {formatNumber(timeline.finalValue)}
                 </strong>
               </div>
-              <p>Every bead has settled. Play the demo again, pick another example, or try it yourself.</p>
+              <p>All beads settled. Replay the demo, pick another example, or try it yourself.</p>
             </>
           ) : (
             <>
@@ -214,7 +214,7 @@ export function LessonStage({ lesson, completed, onComplete }: LessonStageProps)
             <p>
               {completed
                 ? 'Lesson complete. Continue to the next lesson whenever you are ready.'
-                : 'Beautiful bead work. Keep exploring or move on to the next lesson.'}
+                : 'Keep exploring, or continue to the next lesson.'}
             </p>
           </>
         ) : (

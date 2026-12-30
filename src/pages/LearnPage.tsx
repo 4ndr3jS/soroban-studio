@@ -103,19 +103,13 @@ export function LearnPage({ progress, onChangeProgress, onOpenFlash }: LearnPage
     <div className="page learn-page">
       <header className="page-head page-head--learn">
         <div className="page-head__copy">
-          <span className="eyebrow">
-            <span className="eyebrow__line" />
-            Nine short lessons
-          </span>
+          <span className="eyebrow">Nine lessons</span>
           <h1>Learn the soroban</h1>
-          <p>
-            From your first bead to mental arithmetic. Watch each idea move, then make it happen
-            with your own hands.
-          </p>
+          <p>From the first bead to mental arithmetic. Watch each lesson, then try it yourself.</p>
         </div>
         <div className="learn-progress-card panel" aria-label="Course progress">
           <div className="learn-progress-card__top">
-            <span className="eyebrow eyebrow--plain">Your path</span>
+            <span className="eyebrow eyebrow--plain">Completed</span>
             <strong>
               {completedCount}
               <span> / {LESSONS.length}</span>
@@ -128,8 +122,8 @@ export function LearnPage({ progress, onChangeProgress, onOpenFlash }: LearnPage
             {completedCount === 0
               ? 'Start with the anatomy of the board.'
               : completedCount === LESSONS.length
-                ? 'Every lesson complete. Keep the image sharp in Flash Anzan.'
-                : `${LESSONS.length - completedCount} ${LESSONS.length - completedCount === 1 ? 'lesson' : 'lessons'} left on the path.`}
+                ? 'All nine lessons complete.'
+                : `${LESSONS.length - completedCount} ${LESSONS.length - completedCount === 1 ? 'lesson' : 'lessons'} left.`}
           </span>
         </div>
       </header>

@@ -116,7 +116,7 @@ function ProgressChart({ daily, rangeDays, onRangeChange, hasAttempts, onStartTr
       <div className="chart-panel__head">
         <div>
           <span className="eyebrow eyebrow--plain">Progress over time</span>
-          <h2>Daily rhythm</h2>
+          <h2>Activity by day</h2>
         </div>
         <div className="segmented segmented--small" role="group" aria-label="Chart range">
           {RANGE_OPTIONS.map((option) => (
@@ -143,13 +143,6 @@ function ProgressChart({ daily, rangeDays, onRangeChange, hasAttempts, onStartTr
               role="img"
               aria-label={`Daily attempts and accuracy over the last ${rangeDays} days. ${rangeTotal} attempts, ${rangeCorrect} correct.`}
             >
-              <defs>
-                <linearGradient id="progress-bar-grad" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0" stopColor="var(--gold)" stopOpacity="0.95" />
-                  <stop offset="1" stopColor="var(--accent)" stopOpacity="0.78" />
-                </linearGradient>
-              </defs>
-
               {volumeTicks.map((tick) => (
                 <g key={`tick-${tick.y}`}>
                   <line
@@ -194,8 +187,7 @@ function ProgressChart({ daily, rangeDays, onRangeChange, hasAttempts, onStartTr
                           y={baseline - barHeight}
                           width={barWidth}
                           height={Math.max(barHeight, 2)}
-                          rx={Math.min(6, barWidth / 2.4)}
-                          fill="url(#progress-bar-grad)"
+                          rx={1.5}
                           className="chart-bar"
                         />
                       </g>
@@ -253,11 +245,11 @@ function ProgressChart({ daily, rangeDays, onRangeChange, hasAttempts, onStartTr
               <span style={{ height: '52%' }} />
               <span style={{ height: '84%' }} />
             </div>
-            <h3>{hasAttempts ? `No rounds in the last ${rangeDays} days` : 'Your rhythm starts with one round'}</h3>
+            <h3>{hasAttempts ? `No rounds in the last ${rangeDays} days` : 'No rounds recorded yet'}</h3>
             <p>
               {hasAttempts
-                ? 'Choose a wider range above, or jump back in to add a fresh result today.'
-                : 'Finish a Flash Anzan round and its accuracy, speed, and difficulty will appear here.'}
+                ? 'Choose a wider range above, or finish a round today.'
+                : 'Finish a Flash Anzan round and your results will appear here.'}
             </p>
             <button type="button" className="btn btn--primary btn--small" onClick={onStartTraining}>
               <Icon name="bolt" size={16} />
@@ -287,15 +279,9 @@ export function ProgressPage({ attempts, onStartTraining }: ProgressPageProps) {
     <div className="page progress-page">
       <header className="page-head page-head--progress">
         <div className="page-head__copy">
-          <span className="eyebrow">
-            <span className="eyebrow__line" />
-            Practice · statistics
-          </span>
-          <h1>Your progress</h1>
-          <p>
-            Every answered flash leaves a trace. Watch accuracy climb, times drop, and the digit
-            count grow — all stored privately in this browser.
-          </p>
+          <span className="eyebrow">Training statistics</span>
+          <h1>Progress</h1>
+          <p>Your Flash Anzan record: accuracy, speed, streaks, and history. Stored only in this browser.</p>
         </div>
         <button type="button" className="btn btn--primary btn--large" onClick={onStartTraining} data-testid="progress-train">
           <Icon name="bolt" size={18} />
@@ -306,7 +292,7 @@ export function ProgressPage({ attempts, onStartTraining }: ProgressPageProps) {
       <section className="metric-grid" aria-label="Training totals">
         <article className="metric-card panel">
           <div className="metric-card__top">
-            <span className="eyebrow eyebrow--plain">Total problems</span>
+            <span className="eyebrow eyebrow--plain">Problems</span>
             <span className="metric-card__icon">
               <Icon name="layers" size={18} />
             </span>
@@ -315,9 +301,7 @@ export function ProgressPage({ attempts, onStartTraining }: ProgressPageProps) {
             {formatNumber(summary.totalAttempts)}
           </strong>
           <span className="metric-card__note">
-            {hasAttempts
-              ? `${summary.correctAttempts} answered correctly`
-              : 'Complete a round to begin'}
+            {hasAttempts ? `${summary.correctAttempts} correct` : 'No rounds yet'}
           </span>
         </article>
 
@@ -350,7 +334,7 @@ export function ProgressPage({ attempts, onStartTraining }: ProgressPageProps) {
             {hasAttempts ? formatAnswerTime(summary.avgTimeMs) : '—'}
           </strong>
           <span className="metric-card__note">
-            {hasAttempts ? 'From prompt to submitted total' : 'Time starts when the last number ends'}
+            {hasAttempts ? 'From prompt to submitted answer' : 'Starts after the last number'}
           </span>
         </article>
 
@@ -366,13 +350,13 @@ export function ProgressPage({ attempts, onStartTraining }: ProgressPageProps) {
             {summary.currentStreak > 0 && <span className="metric-card__unit"> in a row</span>}
           </strong>
           <span className="metric-card__note">
-            {hasAttempts ? `Best run: ${summary.bestStreak} correct` : 'A streak begins with a first correct answer'}
+            {hasAttempts ? `Best run: ${summary.bestStreak}` : 'No answers yet'}
           </span>
         </article>
 
         <article className="metric-card metric-card--difficulty panel">
           <div className="metric-card__top">
-            <span className="eyebrow eyebrow--plain">Highest difficulty</span>
+            <span className="eyebrow eyebrow--plain">Highest band</span>
             <span className="metric-card__icon metric-card__icon--gold">
               <Icon name="trophy" size={18} />
             </span>
@@ -388,7 +372,7 @@ export function ProgressPage({ attempts, onStartTraining }: ProgressPageProps) {
           <span className="metric-card__note">
             {highest
               ? `${highest.digits} ${highest.digits === 1 ? 'digit' : 'digits'} solved correctly`
-              : 'Answer a round correctly to set your level'}
+              : 'No correct answers yet'}
           </span>
         </article>
       </section>
@@ -406,9 +390,9 @@ export function ProgressPage({ attempts, onStartTraining }: ProgressPageProps) {
 
         <section className="panel difficulty-panel" aria-label="Performance by difficulty">
           <div className="difficulty-panel__head">
-            <span className="eyebrow eyebrow--plain">Performance by difficulty</span>
-            <h2>Five bands, one path</h2>
-            <p>Accuracy in each digit range. Higher bands appear as you push the number of digits.</p>
+            <span className="eyebrow eyebrow--plain">By difficulty</span>
+            <h2>Accuracy by band</h2>
+            <p>Attempts are grouped by digit count.</p>
           </div>
           <div className="difficulty-list">
             {summary.byDifficulty.map((row, index) => (
@@ -446,8 +430,8 @@ export function ProgressPage({ attempts, onStartTraining }: ProgressPageProps) {
       <section className="panel recent-panel" aria-label="Recent answers">
         <div className="recent-panel__head">
           <div>
-            <span className="eyebrow eyebrow--plain">Recent answers</span>
-            <h2>The last few flashes</h2>
+            <span className="eyebrow eyebrow--plain">History</span>
+            <h2>Recent answers</h2>
           </div>
           <span className="recent-panel__note">
             {hasAttempts
@@ -488,8 +472,8 @@ export function ProgressPage({ attempts, onStartTraining }: ProgressPageProps) {
           </div>
         ) : (
           <p className="recent-empty">
-            No attempts saved yet. Finish a Flash Anzan round — in Challenge or Demo — and it will
-            be recorded here automatically.
+            No attempts saved yet. Finish a Flash Anzan round in Challenge or Demo and it will be
+            recorded here automatically.
           </p>
         )}
         <p className="storage-note">

@@ -76,7 +76,8 @@ Lesson 1 includes annotated callouts; lesson 6 includes the complete friend-of-5
 
 - **Typography:** every heading, number, label, expression, and control uses one locally bundled, high-readability sans-serif family - **Inter** (variable weight 100-900, optical sizing, tabular numerals), matching the OpenCode desktop UI - with clean Japanese sans fallbacks for the seal/kanji accents. No serif display face and no runtime font fetch.
 - **Tactile bead motion:** click/keyboard changes on an interactive board slide with a 150 ms cubic ease-out, while pointer drags remain transition-free for immediate feedback. Guided, Demo, and lesson playback use the timeline clock instead, so these CSS transitions never interfere with choreographed animation.
-- Dark theme by default, with a warm light “washi and black lacquer” theme. The theme is applied before first paint and persists.
+- **Flat instrument UI (v2):** matte charcoal “ink” theme (default) and warm “paper” light theme; squared 6–10 px corners, 1 px rules, a faint drafting-dot page texture, one vermilion accent, text-tab navigation with an underline, ruled ledger-style metrics and tables, and plain factual copy. No gradients, glows, glass blur, pill chrome, or decorative kanji watermarks. All v2 appearance overrides live in `src/styles/redesign.css`, loaded last.
+- Dark theme by default, with a warm light “paper and black lacquer” theme. The theme is applied before first paint and persists.
 - The soroban is pure SVG: walnut frame with grain, bevelled edges, mitred corners, bamboo rods, brass unit dots at units and every third rod, a wooden reckoning bar, lens-shaped beads with specular highlights and cast shadows, and engraved place labels.
 - Active beads are those touching the reckoning bar. Bead stacks pack contiguously: active lower beads against the bar, inactive lower beads against the bottom of the cavity.
 - Responsive layouts for desktop, tablet, and phone. On phones, navigation becomes a bottom dock, interactive boards scroll sideways (starting at the units side), and practice prompts move above the board.
@@ -131,7 +132,8 @@ src/
   assets/fonts/
     inter-latin-var.woff2   bundled Inter variable font (OFL)
     OFL.txt                 font license
-  styles/                 design tokens + per-area stylesheets + responsive rules
+  styles/                 base tokens + per-area stylesheets + responsive rules
+                          + redesign.css (v2 flat ink/paper overrides, loaded last)
 ```
 
 ### Engine principles

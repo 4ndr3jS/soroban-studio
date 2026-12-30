@@ -24,9 +24,9 @@ type ViewName = 'guided' | 'flash' | 'learn' | 'progress';
 
 const NAV_ITEMS: Array<{ id: ViewName; label: string; icon: IconName; title: string }> = [
   { id: 'guided', label: 'Guided', icon: 'abacus', title: 'Watch and control a bead-by-bead calculation' },
-  { id: 'flash', label: 'Flash Anzan', icon: 'bolt', title: 'Train mental arithmetic with flashing numbers' },
-  { id: 'learn', label: 'Learn', icon: 'book', title: 'Nine interactive lessons from first bead to speed' },
-  { id: 'progress', label: 'Progress', icon: 'chart', title: 'Your accuracy, speed, streaks, and history' },
+  { id: 'flash', label: 'Flash Anzan', icon: 'bolt', title: 'Mental arithmetic with flashing numbers' },
+  { id: 'learn', label: 'Learn', icon: 'book', title: 'Nine lessons from the first bead to mental arithmetic' },
+  { id: 'progress', label: 'Progress', icon: 'chart', title: 'Accuracy, speed, streaks, and history' },
 ];
 
 export default function App() {
@@ -110,8 +110,8 @@ export default function App() {
               算
             </span>
             <span className="brand__text">
-              <strong>SOROBAN</strong>
-              <span>Flash Anzan Studio</span>
+              <strong>Soroban Studio</strong>
+              <span>Flash Anzan trainer</span>
             </span>
           </button>
 
@@ -167,12 +167,7 @@ export default function App() {
       </main>
 
       <footer className="app-footer">
-        <span className="app-footer__seal" aria-hidden="true">
-          珠
-        </span>
-        <span>
-          Soroban Studio — every bead counts. Progress and settings stay in this browser.
-        </span>
+        <span>Soroban Studio · Settings and progress are stored in this browser.</span>
       </footer>
     </div>
   );

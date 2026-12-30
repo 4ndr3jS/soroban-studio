@@ -163,7 +163,7 @@ export function GuidedPage() {
             Watch · understand
           </span>
           <h1>Guided calculation</h1>
-          <p>Watch a real soroban solve each sum — one bead, one complement, one carry at a time.</p>
+          <p>Enter a sum. Watch a real soroban work through it, bead by bead.</p>
         </div>
         <div
           className="segmented segmented--mode"
@@ -273,7 +273,7 @@ export function GuidedPage() {
                 <div className="panel__head">
                   <div>
                     <span className="eyebrow eyebrow--plain">Expression</span>
-                    <h2>What shall we solve?</h2>
+                    <h2>Calculation</h2>
                   </div>
                 </div>
                 <form className="expression-form" onSubmit={handleSubmit}>
@@ -339,7 +339,7 @@ export function GuidedPage() {
                 {timeline.steps.length === 0 ? (
                   <div className="now-card__body" key="empty">
                     <div className="now-card__top">
-                      <span className="eyebrow eyebrow--plain">Now happening</span>
+                      <span className="eyebrow eyebrow--plain">Current step</span>
                       <span className="step-tag">Settled</span>
                     </div>
                     <h3 className="now-title">The board is cleared</h3>
@@ -354,7 +354,7 @@ export function GuidedPage() {
                     key={`step-${activeStep.id}`}
                   >
                     <div className="now-card__top">
-                      <span className="eyebrow eyebrow--plain">Now happening</span>
+                      <span className="eyebrow eyebrow--plain">Current step</span>
                       <span className={`step-tag step-tag--${activeStep.category}`}>{activeStep.tag}</span>
                     </div>
                     <h3 className="now-title">{activeStep.title}</h3>
@@ -383,7 +383,7 @@ export function GuidedPage() {
                 ) : (
                   <div className="now-card__body now-card__body--done" key="done">
                     <div className="now-card__top">
-                      <span className="eyebrow eyebrow--plain">Calculation complete</span>
+                      <span className="eyebrow eyebrow--plain">Result</span>
                       <span className="step-tag step-tag--complete">
                         <Icon name="check" size={13} /> Final
                       </span>
@@ -414,10 +414,10 @@ export function GuidedPage() {
             <>
               <section className="panel hands-panel">
                 <span className="eyebrow eyebrow--plain">Free play</span>
-                <h2>Move the beads yourself.</h2>
+                <h2>Move beads by hand.</h2>
                 <p className="panel__lead">
-                  This is a real soroban, not a calculator. Every rod can be changed by hand, and
-                  the number above the frame updates only from the beads touching the bar.
+                  Click, drag, or use the keyboard. The number above the board is read from the
+                  beads touching the reckoning bar.
                 </p>
                 <ul className="how-list">
                   <li>

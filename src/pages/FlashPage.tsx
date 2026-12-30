@@ -168,8 +168,8 @@ function FlashSetup({ config, onConfigChange, onStart }: FlashSetupProps) {
           </span>
           <h1>Flash Anzan</h1>
           <p>
-            Numbers flash and vanish. Keep the running total as a bead picture, then bring it
-            back as one answer.
+            Numbers flash, then disappear. Hold the running total in your head and enter it at
+            the end.
           </p>
         </div>
         <button
@@ -396,14 +396,11 @@ function FlashSetup({ config, onConfigChange, onStart }: FlashSetupProps) {
 
         <aside className="panel flash-guide" aria-label="How Flash Anzan works">
           <div className="flash-guide__hero">
-            <span className="flash-guide__kanji" aria-hidden="true">
-              暗算
-            </span>
-            <span className="eyebrow eyebrow--plain">The exercise</span>
-            <h2>See it. Hold it. Solve it.</h2>
+            <span className="eyebrow eyebrow--plain">About the exercise</span>
+            <h2>How a round works</h2>
             <p>
-              Flash Anzan trains the gap between seeing and knowing. The numbers are not there to
-              be memorised — they are there to move beads in your imagination.
+              Each round shows a short sequence of numbers. Add or subtract them mentally, then
+              enter the final total.
             </p>
           </div>
 
@@ -411,22 +408,22 @@ function FlashSetup({ config, onConfigChange, onStart }: FlashSetupProps) {
             <li>
               <span className="flash-steps__num">01</span>
               <div>
-                <strong>Watch</strong>
-                <p>Numbers appear one at a time in the centre. In mixed rounds, vermilion minus signs mark subtraction.</p>
+                <strong>Numbers appear</strong>
+                <p>One at a time, in the centre. In mixed rounds, a red minus sign means subtract.</p>
               </div>
             </li>
             <li>
               <span className="flash-steps__num">02</span>
               <div>
-                <strong>Hold</strong>
-                <p>Keep only the running total as a bead picture. Let each old number disappear.</p>
+                <strong>Keep the running total</strong>
+                <p>Hold only the current total in your head. Let each number go once it disappears.</p>
               </div>
             </li>
             <li>
               <span className="flash-steps__num">03</span>
               <div>
-                <strong>Answer</strong>
-                <p>When the last number vanishes, enter the total. Correctness, time, and streak feed your Progress page.</p>
+                <strong>Enter the total</strong>
+                <p>When the last number vanishes, type the answer. Accuracy and time count toward Progress.</p>
               </div>
             </li>
           </ol>
@@ -468,14 +465,20 @@ function FlashSetup({ config, onConfigChange, onStart }: FlashSetupProps) {
               {DIFFICULTY_BANDS.map((item, index) => (
                 <div key={item.id} className={`band-scale__seg ${index <= bandIndex ? 'is-on' : ''}`}>
                   <span className="band-scale__bar" />
-                  <span className="band-scale__name">{item.label}</span>
+                  <span className="band-scale__name">
+                    {item.id === 'foundation'
+                      ? 'Found.'
+                      : item.id === 'intermediate'
+                        ? 'Interm.'
+                        : item.label}
+                  </span>
                 </div>
               ))}
             </div>
             <p className="flash-guide__note">
               {config.sorobanMode === 'demo'
-                ? 'In Demo, each number stays up until its bead moves finish, so every carry and complement stays readable.'
-                : 'One flash. One answer. No replay in Challenge mode — just the picture you kept.'}
+                ? 'In Demo mode, each number stays on screen until the soroban finishes that operation.'
+                : 'Challenge mode hides the soroban and shows each number once.'}
             </p>
           </div>
         </aside>
@@ -1038,7 +1041,7 @@ function FlashSession({ config, onAttempt, onExit, onRestart }: FlashSessionProp
               <div className="countdown" key={countdown} data-testid="countdown">
                 {countdown}
               </div>
-              <p className="challenge-caption">Soften your gaze. Let the bead picture form.</p>
+              <p className="challenge-caption">Get ready for the first number.</p>
             </div>
           )}
 
@@ -1072,7 +1075,7 @@ function FlashSession({ config, onAttempt, onExit, onRestart }: FlashSessionProp
                   />
                 ))}
               </div>
-              <p className="challenge-caption">Don’t repeat the digits — just keep the bead picture moving.</p>
+              <p className="challenge-caption">Keep only the running total in mind.</p>
             </div>
           )}
 
@@ -1104,7 +1107,7 @@ interface SummaryCardProps {
 function SummaryCard({ config, rounds, results, onRestart, onExit }: SummaryCardProps) {
   const total = results.length;
   const correct = results.filter((item) => item.correct).length;
-  const accuracy = total > 0 ? correct / total : 0;
+  const accuracyPercent = total > 0 ? Math.round((correct / total) * 100) : 0;
   const avgTime = total > 0 ? results.reduce((sum, item) => sum + item.responseMs, 0) / total : 0;
   let bestRun = 0;
   let currentRun = 0;
@@ -1116,41 +1119,27 @@ function SummaryCard({ config, rounds, results, onRestart, onExit }: SummaryCard
       currentRun = 0;
     }
   }
-  const accuracyPercent = Math.round(accuracy * 100);
   const band = difficultyForDigits(config.digits);
   const tightened = config.visibleMs - 100 >= FLASH_LIMITS.minVisibleMs;
-  const headline =
-    accuracyPercent === 100
-      ? 'A perfect session.'
-      : accuracyPercent >= 80
-        ? 'Sharp, steady mind.'
-        : accuracyPercent >= 50
-          ? 'Good rhythm. Keep building.'
-          : 'Every flash sharpens the image.';
   const note =
     accuracyPercent === 100
       ? tightened
-        ? `Ready for a little more speed? Try ${formatVisibleTime(config.visibleMs - 100)} per number next time.`
-        : 'You cleared every round at this pace. Try the next difficulty band or add a few numbers.'
-      : 'Read the sequence at the end of any missed round, then run the same settings again. Repetition turns the beads into a picture.';
+        ? `Next session: try ${formatVisibleTime(config.visibleMs - 100)} per number, or add a digit.`
+        : 'Try a shorter visible time or a higher digit count next session.'
+      : 'Review the missed sequences below, then run the same settings again.';
 
   return (
     <section className="flash-summary panel" data-testid="flash-summary">
       <div className="summary-hero">
-        <div
-          className="summary-ring"
-          style={{ background: `conic-gradient(var(--green) ${accuracy * 360}deg, var(--surface-3) 0deg)` }}
-          role="img"
-          aria-label={`${accuracyPercent}% accuracy`}
-        >
-          <div className="summary-ring__inner">
-            <strong data-testid="summary-accuracy">{accuracyPercent}%</strong>
-            <span>accuracy</span>
-          </div>
+        <div className="summary-score" role="img" aria-label={`${accuracyPercent}% accuracy`}>
+          <strong data-testid="summary-accuracy">{accuracyPercent}%</strong>
+          <span>accuracy</span>
         </div>
         <div className="summary-hero__copy">
           <span className="eyebrow eyebrow--plain">Session complete · {band.label}</span>
-          <h1>{headline}</h1>
+          <h1>
+            {correct} of {total} correct
+          </h1>
           <p>{note}</p>
         </div>
       </div>
@@ -1185,8 +1174,8 @@ function SummaryCard({ config, rounds, results, onRestart, onExit }: SummaryCard
       <div className="summary-rounds-block">
         <div className="summary-rounds-block__head">
           <div>
-            <span className="eyebrow eyebrow--plain">Round by round</span>
-            <h2>What happened</h2>
+            <span className="eyebrow eyebrow--plain">Detail</span>
+            <h2>Rounds</h2>
           </div>
           <span className="summary-rounds-block__note">
             {config.sorobanMode === 'demo' ? 'Demo session' : 'Challenge session'} ·{' '}
@@ -1234,8 +1223,8 @@ function SummaryCard({ config, rounds, results, onRestart, onExit }: SummaryCard
 
       <div className="summary-actions">
         <button type="button" className="btn btn--primary btn--large" onClick={onRestart} data-testid="train-again">
-          <Icon name="restart" size={17} />
-          Train again — fresh numbers
+          <Icon name="restart" size={16} />
+          Train again
         </button>
         <button type="button" className="btn btn--ghost btn--large" onClick={onExit} data-testid="change-settings">
           <Icon name="sliders" size={17} />
