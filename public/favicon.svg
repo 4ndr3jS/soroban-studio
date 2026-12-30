@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="seal" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ea684c"/>
+      <stop offset="0.55" stop-color="#cc452b"/>
+      <stop offset="1" stop-color="#aa321e"/>
+    </linearGradient>
+  </defs>
+  <rect x="4" y="4" width="56" height="56" rx="14" fill="url(#seal)"/>
+  <rect x="4.8" y="4.8" width="54.4" height="54.4" rx="13.2" fill="none" stroke="#fff7ec" stroke-opacity="0.25" stroke-width="1.4"/>
+  <g stroke="#fff7ec" stroke-width="2.5" stroke-linecap="round">
+    <line x1="20" y1="13" x2="20" y2="51"/>
+    <line x1="32" y1="13" x2="32" y2="51"/>
+    <line x1="44" y1="13" x2="44" y2="51"/>
+    <line x1="11" y1="27" x2="53" y2="27" stroke-width="3.4"/>
+  </g>
+  <g fill="#fff7ec">
+    <ellipse cx="20" cy="20.5" rx="5.4" ry="2.8"/>
+    <ellipse cx="44" cy="20.5" rx="5.4" ry="2.8"/>
+    <ellipse cx="20" cy="35" rx="5.4" ry="2.8"/>
+    <ellipse cx="32" cy="35" rx="5.4" ry="2.8"/>
+    <ellipse cx="44" cy="35" rx="5.4" ry="2.8"/>
+    <ellipse cx="20" cy="41.5" rx="5.4" ry="2.8"/>
+    <ellipse cx="32" cy="45" rx="5.4" ry="2.8"/>
+  </g>
+</svg>
