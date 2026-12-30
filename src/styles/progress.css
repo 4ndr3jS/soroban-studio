@@ -62,7 +62,7 @@
   margin-top: 5px;
   font-family: var(--font-display);
   font-size: clamp(2rem, 2.65vw, 2.65rem);
-  font-weight: 500;
+  font-weight: 600;
   line-height: 1.02;
   letter-spacing: -0.022em;
   font-variant-numeric: tabular-nums;
@@ -304,7 +304,7 @@
 .chart-empty h3 {
   font-family: var(--font-display);
   font-size: 23px;
-  font-weight: 500;
+  font-weight: 600;
   letter-spacing: -0.015em;
 }
 

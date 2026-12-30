@@ -102,7 +102,7 @@
   margin-top: 5px;
   font-family: var(--font-display);
   font-size: 26px;
-  font-weight: 500;
+  font-weight: 600;
   line-height: 1.1;
   letter-spacing: -0.016em;
 }
@@ -245,7 +245,7 @@
 .range-info strong {
   font-family: var(--font-display);
   font-size: 20px;
-  font-weight: 500;
+  font-weight: 600;
   line-height: 1.1;
   letter-spacing: -0.012em;
 }
@@ -544,7 +544,7 @@ input[type="range"].range:focus-visible {
   margin: 8px 0 10px;
   font-family: var(--font-display);
   font-size: clamp(2rem, 2.7vw, 2.45rem);
-  font-weight: 500;
+  font-weight: 600;
   line-height: 1.06;
   letter-spacing: -0.022em;
 }
@@ -719,7 +719,7 @@ input[type="range"].range:focus-visible {
 .session-bar__title h1 {
   font-family: var(--font-display);
   font-size: clamp(1.7rem, 2.4vw, 2.25rem);
-  font-weight: 500;
+  font-weight: 600;
   line-height: 1.04;
   letter-spacing: -0.02em;
   white-space: nowrap;
@@ -865,7 +865,7 @@ input[type="range"].range:focus-visible {
 .countdown {
   font-family: var(--font-display);
   font-size: clamp(7rem, 17vw, 13rem);
-  font-weight: 500;
+  font-weight: 600;
   line-height: 0.9;
   color: var(--gold);
   text-shadow: 0 18px 60px rgba(231, 182, 110, 0.2);
@@ -883,7 +883,7 @@ input[type="range"].range:focus-visible {
 
 .challenge-term {
   font-family: var(--font-display);
-  font-weight: 500;
+  font-weight: 600;
   line-height: 0.95;
   letter-spacing: -0.032em;
   color: var(--text);
@@ -981,7 +981,7 @@ input[type="range"].range:focus-visible {
 .answer-card h2 {
   font-family: var(--font-display);
   font-size: clamp(2.2rem, 4vw, 3.15rem);
-  font-weight: 500;
+  font-weight: 600;
   line-height: 1.02;
   letter-spacing: -0.022em;
 }
@@ -1087,7 +1087,7 @@ input[type="range"].range:focus-visible {
 .feedback-card h2 {
   font-family: var(--font-display);
   font-size: clamp(2rem, 3.6vw, 2.8rem);
-  font-weight: 500;
+  font-weight: 600;
   line-height: 1.04;
   letter-spacing: -0.022em;
 }
@@ -1225,7 +1225,7 @@ input[type="range"].range:focus-visible {
   position: relative;
   z-index: 1;
   font-family: var(--font-display);
-  font-weight: 500;
+  font-weight: 600;
   line-height: 1;
   letter-spacing: -0.028em;
   color: var(--text);
@@ -1456,7 +1456,7 @@ input[type="range"].range:focus-visible {
 .summary-ring__inner strong {
   font-family: var(--font-display);
   font-size: 38px;
-  font-weight: 500;
+  font-weight: 600;
   line-height: 1;
   letter-spacing: -0.02em;
 }
@@ -1479,7 +1479,7 @@ input[type="range"].range:focus-visible {
 .summary-hero__copy h1 {
   font-family: var(--font-display);
   font-size: clamp(2rem, 3.4vw, 3rem);
-  font-weight: 500;
+  font-weight: 600;
   line-height: 1.04;
   letter-spacing: -0.022em;
 }
@@ -1509,7 +1509,7 @@ input[type="range"].range:focus-visible {
 .summary-stat strong {
   font-family: var(--font-display);
   font-size: 27px;
-  font-weight: 500;
+  font-weight: 600;
   line-height: 1.05;
   letter-spacing: -0.012em;
 }
@@ -1548,7 +1548,7 @@ input[type="range"].range:focus-visible {
   margin-top: 3px;
   font-family: var(--font-display);
   font-size: 24px;
-  font-weight: 500;
+  font-weight: 600;
   letter-spacing: -0.015em;
 }
 

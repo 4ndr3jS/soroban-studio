@@ -4,7 +4,7 @@ A polished, local-first web app for learning, practising, and visualising **Flas
 
 The soroban is the centrepiece: every calculation is compiled into real bead moves — placing digits, friends of 5, friends of 10, carries, and borrows — and every bead slides along its rod while the displayed number stays tied to the settled bead state.
 
-Built with **React 19**, **TypeScript**, **Vite**, hand-built **SVG**, and plain CSS. No external APIs, no backend, and no CDN or runtime font requests — the **Nunito Sans** variable font is bundled locally (SIL OFL, license in `src/assets/fonts/OFL.txt`).
+Built with **React 19**, **TypeScript**, **Vite**, hand-built **SVG**, and plain CSS. No external APIs, no backend, and no CDN or runtime font requests - the **Inter** variable font (the OpenCode UI typeface) is bundled locally (SIL OFL, license in `src/assets/fonts/OFL.txt`).
 
 **Live demo:** https://4ndr3jS.github.io/soroban-studio/
 
@@ -74,7 +74,7 @@ Lesson 1 includes annotated callouts; lesson 6 includes the complete friend-of-5
 
 ### Design & themes
 
-- **Typography:** every heading, number, label, expression, and control uses one locally bundled, high-readability sans-serif family — **Nunito Sans** (variable weight 200–1000) — with tabular numerals and clean Japanese sans fallbacks for the seal/kanji accents. No serif display face and no runtime font fetch.
+- **Typography:** every heading, number, label, expression, and control uses one locally bundled, high-readability sans-serif family - **Inter** (variable weight 100-900, optical sizing, tabular numerals), matching the OpenCode desktop UI - with clean Japanese sans fallbacks for the seal/kanji accents. No serif display face and no runtime font fetch.
 - **Tactile bead motion:** click/keyboard changes on an interactive board slide with a 150 ms cubic ease-out, while pointer drags remain transition-free for immediate feedback. Guided, Demo, and lesson playback use the timeline clock instead, so these CSS transitions never interfere with choreographed animation.
 - Dark theme by default, with a warm light “washi and black lacquer” theme. The theme is applied before first paint and persists.
 - The soroban is pure SVG: walnut frame with grain, bevelled edges, mitred corners, bamboo rods, brass unit dots at units and every third rod, a wooden reckoning bar, lens-shaped beads with specular highlights and cast shadows, and engraved place labels.
@@ -129,8 +129,8 @@ src/
   data/
     lessons.ts            nine lessons, blocks, demos, practice targets
   assets/fonts/
-    nunito-sans-latin-var.woff2   bundled variable font (OFL)
-    OFL.txt                        font license
+    inter-latin-var.woff2   bundled Inter variable font (OFL)
+    OFL.txt                 font license
   styles/                 design tokens + per-area stylesheets + responsive rules
 ```
 

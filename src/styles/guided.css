@@ -55,7 +55,7 @@
 .readout__value {
   font-family: var(--font-display);
   font-size: clamp(2.45rem, 3.9vw, 3.45rem);
-  font-weight: 500;
+  font-weight: 600;
   line-height: 0.98;
   letter-spacing: -0.028em;
   color: var(--text);
@@ -343,7 +343,7 @@ button.op-chip:active {
   margin-top: 4px;
   font-family: var(--font-display);
   font-size: 22px;
-  font-weight: 500;
+  font-weight: 600;
   line-height: 1.12;
   letter-spacing: -0.012em;
 }
@@ -607,7 +607,7 @@ button.op-chip:active {
 .now-title {
   font-family: var(--font-display);
   font-size: 22px;
-  font-weight: 500;
+  font-weight: 600;
   line-height: 1.18;
   letter-spacing: -0.012em;
   color: var(--text);
@@ -689,7 +689,7 @@ button.op-chip:active {
 .hands-panel h2 {
   font-family: var(--font-display);
   font-size: 27px;
-  font-weight: 500;
+  font-weight: 600;
   line-height: 1.08;
   letter-spacing: -0.018em;
 }
@@ -815,7 +815,7 @@ button.op-chip:active {
 .manual-actions__value strong {
   font-family: var(--font-display);
   font-size: 36px;
-  font-weight: 500;
+  font-weight: 600;
   line-height: 1.02;
   letter-spacing: -0.02em;
   font-variant-numeric: tabular-nums;

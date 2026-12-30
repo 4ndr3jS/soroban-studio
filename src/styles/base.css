@@ -3,20 +3,20 @@
    ========================================================================== */
 
 @font-face {
-  font-family: "Nunito Sans";
+  font-family: "Inter";
   font-style: normal;
-  font-weight: 200 1000;
+  font-weight: 100 900;
   font-display: swap;
-  src: url("../assets/fonts/nunito-sans-latin-var.woff2") format("woff2");
+  src: url("../assets/fonts/inter-latin-var.woff2") format("woff2");
 }
 
 :root {
-  /* One locally bundled, high-readability family for every piece of UI text. */
-  --font-sans: "Nunito Sans", "Segoe UI Variable Text", "Segoe UI", "Yu Gothic UI", "Yu Gothic", "Meiryo",
+  /* One locally bundled family (Inter, the OpenCode UI typeface) for every piece of text. */
+  --font-sans: "Inter", "Segoe UI Variable Text", "Segoe UI", "Yu Gothic UI", "Yu Gothic", "Meiryo",
     system-ui, -apple-system, sans-serif;
-  --font-display: "Nunito Sans", "Segoe UI Variable Text", "Segoe UI", "Yu Gothic UI", "Yu Gothic", "Meiryo",
+  --font-display: "Inter", "Segoe UI Variable Text", "Segoe UI", "Yu Gothic UI", "Yu Gothic", "Meiryo",
     system-ui, -apple-system, sans-serif;
-  --font-mono: "Nunito Sans", "Segoe UI Variable Text", "Segoe UI", "Yu Gothic UI", "Yu Gothic", "Meiryo",
+  --font-mono: "Inter", "Segoe UI Variable Text", "Segoe UI", "Yu Gothic UI", "Yu Gothic", "Meiryo",
     system-ui, -apple-system, sans-serif;
   --font-jp: "Yu Gothic UI", "Yu Gothic", "Meiryo", "Hiragino Sans", "Noto Sans JP", sans-serif;
 
@@ -139,6 +139,7 @@ body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
+  font-optical-sizing: auto;
   font-variant-numeric: tabular-nums;
   transition: background-color 0.35s ease, color 0.35s ease;
 }
@@ -497,7 +498,7 @@ kbd {
   margin: 7px 0 7px;
   font-family: var(--font-display);
   font-size: clamp(2.05rem, 3vw, 2.9rem);
-  font-weight: 500;
+  font-weight: 600;
   letter-spacing: -0.022em;
   line-height: 1.02;
   color: var(--text);
