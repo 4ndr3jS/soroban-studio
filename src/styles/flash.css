@@ -528,7 +528,7 @@ input[type="range"].range:focus-visible {
   right: 2px;
   color: var(--text);
   opacity: 0.055;
-  font-family: "Yu Mincho", "Noto Serif JP", var(--font-display);
+  font-family: var(--font-jp);
   font-size: 106px;
   font-weight: 700;
   line-height: 1;
@@ -810,7 +810,7 @@ input[type="range"].range:focus-visible {
   z-index: 0;
   color: var(--text);
   opacity: 0.04;
-  font-family: "Yu Mincho", "Noto Serif JP", var(--font-display);
+  font-family: var(--font-jp);
   font-size: clamp(120px, 17vw, 230px);
   font-weight: 700;
   line-height: 1;

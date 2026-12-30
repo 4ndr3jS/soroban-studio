@@ -87,6 +87,7 @@ export function SorobanBoard({
   const dragRef = useRef<DragState | null>(null);
   const stateRef = useRef<SorobanState>(state ?? zeroState());
   const [focusRod, setFocusRod] = useState<number | null>(null);
+  const [dragging, setDragging] = useState(false);
 
   const frame = timeline ? sampleTimeline(timeline, clock) : null;
   const baseState = frame ? frame.baseState : (state ?? zeroState());
@@ -160,7 +161,11 @@ export function SorobanBoard({
     const dx = event.clientX - drag.startClientX;
     const dy = event.clientY - drag.startClientY;
     if (!drag.moved && Math.hypot(dx, dy) < 4) return;
-    drag.moved = true;
+    if (!drag.moved) {
+      drag.moved = true;
+      // While a bead is being dragged, follow the pointer without a trailing transition.
+      setDragging(true);
+    }
     const currentRod = stateRef.current.rods[drag.rod];
     const svgY = computeSvgY(event.clientY);
     if (svgY === null) return;
@@ -183,6 +188,7 @@ export function SorobanBoard({
     const drag = dragRef.current;
     if (!drag || drag.pointerId !== event.pointerId) return;
     dragRef.current = null;
+    setDragging(false);
     try {
       if (drag.target?.hasPointerCapture?.(event.pointerId)) {
         drag.target.releasePointerCapture(event.pointerId);
@@ -209,6 +215,7 @@ export function SorobanBoard({
   const handleBeadLostCapture = (event: ReactPointerEvent<SVGGElement>) => {
     if (dragRef.current?.pointerId === event.pointerId) {
       dragRef.current = null;
+      setDragging(false);
     }
   };
 
@@ -266,7 +273,9 @@ export function SorobanBoard({
       : `Soroban showing ${formatNumber(displayValue)}`);
 
   return (
-    <div className={`soroban-board ${interactive ? 'soroban-board--interactive' : ''} ${className ?? ''}`}>
+    <div
+      className={`soroban-board ${interactive ? 'soroban-board--interactive' : ''} ${dragging ? 'is-dragging' : ''} ${className ?? ''}`}
+    >
       <div className="soroban-board__scroll" ref={scrollRef}>
         <svg
           ref={svgRef}
@@ -590,7 +599,7 @@ export function SorobanBoard({
                     <g
                       key={`${rod}-${bead}`}
                       className={`bead ${active ? 'bead--active' : ''} ${isUpper ? 'bead--upper' : 'bead--lower'} ${interactive ? 'bead--interactive' : ''}`}
-                      transform={`translate(${x} ${y.toFixed(3)})`}
+                      style={{ transform: `translate(${x}px, ${y.toFixed(3)}px)` }}
                       data-bead={`${rod}:${bead}`}
                       data-active={active ? '1' : '0'}
                       onPointerDown={

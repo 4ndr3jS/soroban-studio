@@ -163,6 +163,14 @@
   pointer-events: auto;
   cursor: grab;
   touch-action: none;
+  /* Quick tactile glide for clicks / keyboard moves. Keep it short so input never feels gated. */
+  transition: transform 150ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  will-change: transform;
+}
+
+/* Direct dragging should track the pointer 1:1, so skip the glide while a drag is active. */
+.soroban-board--interactive.is-dragging .bead--interactive {
+  transition: none;
 }
 
 .bead--interactive:active {

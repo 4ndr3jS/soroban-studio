@@ -4,7 +4,7 @@ A polished, local-first web app for learning, practising, and visualising **Flas
 
 The soroban is the centrepiece: every calculation is compiled into real bead moves — placing digits, friends of 5, friends of 10, carries, and borrows — and every bead slides along its rod while the displayed number stays tied to the settled bead state.
 
-Built with **React 19**, **TypeScript**, **Vite**, hand-built **SVG**, and plain CSS. No external APIs, no backend, no fonts or assets fetched at runtime.
+Built with **React 19**, **TypeScript**, **Vite**, hand-built **SVG**, and plain CSS. No external APIs, no backend, and no CDN or runtime font requests — the **Nunito Sans** variable font is bundled locally (SIL OFL, license in `src/assets/fonts/OFL.txt`).
 
 **Live demo:** https://4ndr3jS.github.io/soroban-studio/
 
@@ -37,7 +37,7 @@ The production build uses relative asset paths (`base: './'`), so `dist/` can be
 - **Timeline rail** of operations (`Set 27 → + 16 → + 38 → − 12 = 69`). Click any operation to jump to its first bead move.
 - A live **Now happening** card names the rod, digit transition (`7 → 3`), tag (`Friend of 5`, `Friend of 10`, `Carry`, `Borrow`, …), and explains the arithmetic behind each movement.
 - The current rod is highlighted on the board with a soft focus column and accent dot on the reckoning bar.
-- **Free play** mode turns the same board into a hands-on soroban: click, drag, or use the keyboard (`Tab` to a rod, `↑ ↓ ← →`, `PageUp/PageDown`, `Home/End`, `Backspace` to clear). Use any number you build as a Guided calculation.
+- **Free play** mode turns the same board into a hands-on soroban: click, drag, or use the keyboard (`Tab` to a rod, `↑ ↓ ← →`, `PageUp/PageDown`, `Home/End`, `Backspace` to clear). Clicks and keyboard moves glide beads to their new slots with a quick **150 ms** ease — the value updates immediately, so there is nothing to wait for. Active drags bypass the transition and follow the pointer 1:1. Use any number you build as a Guided calculation.
 
 Try `27 + 16 + 38 - 12`, `100 - 1`, `43 - 16`, or `9999999999999 - 1`.
 
@@ -74,6 +74,8 @@ Lesson 1 includes annotated callouts; lesson 6 includes the complete friend-of-5
 
 ### Design & themes
 
+- **Typography:** every heading, number, label, expression, and control uses one locally bundled, high-readability sans-serif family — **Nunito Sans** (variable weight 200–1000) — with tabular numerals and clean Japanese sans fallbacks for the seal/kanji accents. No serif display face and no runtime font fetch.
+- **Tactile bead motion:** click/keyboard changes on an interactive board slide with a 150 ms cubic ease-out, while pointer drags remain transition-free for immediate feedback. Guided, Demo, and lesson playback use the timeline clock instead, so these CSS transitions never interfere with choreographed animation.
 - Dark theme by default, with a warm light “washi and black lacquer” theme. The theme is applied before first paint and persists.
 - The soroban is pure SVG: walnut frame with grain, bevelled edges, mitred corners, bamboo rods, brass unit dots at units and every third rod, a wooden reckoning bar, lens-shaped beads with specular highlights and cast shadows, and engraved place labels.
 - Active beads are those touching the reckoning bar. Bead stacks pack contiguously: active lower beads against the bar, inactive lower beads against the bottom of the cavity.
@@ -126,6 +128,9 @@ src/
     ProgressPage.tsx      metrics, chart, difficulty breakdown, recent answers
   data/
     lessons.ts            nine lessons, blocks, demos, practice targets
+  assets/fonts/
+    nunito-sans-latin-var.woff2   bundled variable font (OFL)
+    OFL.txt                        font license
   styles/                 design tokens + per-area stylesheets + responsive rules
 ```
 
@@ -169,7 +174,9 @@ All data is stored in `localStorage` under versioned keys; corrupted or out-of-r
 - `storage.test.ts` — defaults, corrupted JSON, quota errors, normalization, clamping, attempt filtering/capping, lesson id validation.
 - `lessons.test.ts` — nine unique lessons, required topic coverage, demo validity, practice-target arithmetic, navigation.
 
-The app was also exercised end-to-end in headless Chromium at desktop (1440×1000, 1366×768), tablet (768×1024) and phone (390×844) sizes, including real pointer clicks and drags on beads, keyboard rod input, guided stepping, all Flash modes (challenge, demo, mixed, 10-digit), lesson completion and reload persistence, progress charts and theme switching.
+The app was also exercised end-to-end in headless Chromium at desktop (1440×1000, 1366×768), tablet (768×1024) and phone (390×844) sizes, including real pointer clicks and drags on beads, keyboard rod input, the 150 ms click glide versus transition-free dragging, guided stepping, all Flash modes (challenge, demo, mixed, 10-digit), lesson completion and reload persistence, progress charts and theme switching.
+
+Interactive clicks and keyboard steps update the numeric value immediately while the bead glides over 150 ms. During a drag the board switches to `is-dragging`, which disables the transition so beads track the pointer without lag; the transition returns when the drag ends. Reduced-motion preferences collapse the glide to effectively instant.
 
 ---
 
