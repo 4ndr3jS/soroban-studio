@@ -165,10 +165,6 @@ export default function App() {
           )}
         </div>
       </main>
-
-      <footer className="app-footer">
-        <span>Soroban Studio · Settings and progress are stored in this browser.</span>
-      </footer>
     </div>
   );
 }
