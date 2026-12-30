@@ -1,0 +1,202 @@
+/* ==========================================================================
+   The soroban board — theme-aware SVG materials and interaction states
+   ========================================================================== */
+
+:root,
+:root[data-theme="dark"] {
+  --wood-a: #8f5d34;
+  --wood-b: #6d4424;
+  --wood-c: #482a14;
+  --wood-outline: #2a1609;
+  --wood-edge: rgba(255, 219, 169, 0.2);
+  --wood-grain: #2f190a;
+  --wood-seam: rgba(26, 13, 6, 0.68);
+  --wood-bar-a: #a87343;
+  --wood-bar-b: #81542e;
+  --wood-bar-c: #5a381c;
+  --wood-bar-outline: #3a2211;
+  --wood-bar-highlight: rgba(255, 226, 184, 0.46);
+  --wood-bar-lowlight: rgba(25, 13, 6, 0.66);
+
+  --cavity-top: #0b1019;
+  --cavity-mid: #0f1621;
+  --cavity-bottom: #0b1019;
+  --cavity-glow: #2e3f58;
+  --cavity-shadow: #000000;
+  --cavity-rim: #1d130c;
+
+  --rod-dark: #5f4628;
+  --rod-light: #e4c591;
+  --rod-mid: #b08a56;
+  --rod-shadow: rgba(0, 0, 0, 0.56);
+
+  --bead-hi: #dca16a;
+  --bead-mid: #85502b;
+  --bead-dark: #3a1f0e;
+  --bead-hi-active: #f4c68c;
+  --bead-mid-active: #9b5f32;
+  --bead-dark-active: #4a2712;
+  --bead-rim: rgba(255, 223, 180, 0.34);
+  --bead-rim-active: rgba(255, 236, 202, 0.68);
+  --bead-cast-shadow: #050201;
+  --bead-engrave: #1d0d04;
+
+  --brass: #d6a24a;
+  --brass-shadow: #5c3c12;
+  --brass-highlight: #ffe4a8;
+
+  --rail-label: #e7cda3;
+  --rail-label-active: #ffd88a;
+
+  --callout-bg: rgba(12, 17, 25, 0.93);
+  --callout-border: rgba(231, 182, 110, 0.42);
+  --callout-text: #f5ead5;
+}
+
+:root[data-theme="light"] {
+  --wood-a: #b47d4a;
+  --wood-b: #96623a;
+  --wood-c: #724425;
+  --wood-outline: #462813;
+  --wood-edge: rgba(255, 243, 220, 0.48);
+  --wood-grain: #5b371b;
+  --wood-seam: rgba(67, 38, 16, 0.44);
+  --wood-bar-a: #c48d59;
+  --wood-bar-b: #a36e3e;
+  --wood-bar-c: #81522c;
+  --wood-bar-outline: #54331b;
+  --wood-bar-highlight: rgba(255, 246, 226, 0.55);
+  --wood-bar-lowlight: rgba(80, 43, 16, 0.52);
+
+  --cavity-top: #f4ecdd;
+  --cavity-mid: #efe4d2;
+  --cavity-bottom: #e4d5be;
+  --cavity-glow: #fffaf0;
+  --cavity-shadow: #6d4c2d;
+  --cavity-rim: #4f321b;
+
+  --rod-dark: #7c5a31;
+  --rod-light: #ddbc88;
+  --rod-mid: #a48150;
+  --rod-shadow: rgba(73, 43, 17, 0.34);
+
+  --bead-hi: #7d7d85;
+  --bead-mid: #2e2e35;
+  --bead-dark: #0b0b0e;
+  --bead-hi-active: #a2a2aa;
+  --bead-mid-active: #3f3f48;
+  --bead-dark-active: #111115;
+  --bead-rim: rgba(255, 255, 255, 0.2);
+  --bead-rim-active: rgba(255, 231, 188, 0.58);
+  --bead-cast-shadow: #2a190b;
+  --bead-engrave: #000000;
+
+  --brass: #c18b33;
+  --brass-shadow: #5c3b11;
+  --brass-highlight: #ffe7b0;
+
+  --rail-label: #f5e4ca;
+  --rail-label-active: #ffeaa9;
+
+  --callout-bg: rgba(255, 250, 242, 0.95);
+  --callout-border: rgba(155, 104, 32, 0.42);
+  --callout-text: #3a2818;
+}
+
+.soroban-board {
+  position: relative;
+  width: 100%;
+}
+
+.soroban-board__scroll {
+  width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+}
+
+.soroban-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.rod-highlight {
+  animation: rodFocusIn 0.28s ease both;
+}
+
+.place-label {
+  fill: var(--rail-label);
+  font-family: var(--font-sans);
+  font-size: 11.5px;
+  font-weight: 650;
+  letter-spacing: 0.095em;
+  opacity: 0.86;
+  transition: fill 0.2s ease, opacity 0.2s ease;
+}
+
+.place-label--active {
+  fill: var(--rail-label-active);
+  font-weight: 800;
+  opacity: 1;
+}
+
+.callout-text {
+  fill: var(--callout-text);
+  font-family: var(--font-sans);
+  font-size: 15.5px;
+  font-weight: 650;
+  letter-spacing: 0.01em;
+}
+
+/* Beads are display-only unless the board is interactive. */
+.bead {
+  pointer-events: none;
+}
+
+.bead--interactive {
+  pointer-events: auto;
+  cursor: grab;
+  touch-action: none;
+}
+
+.bead--interactive:active {
+  cursor: grabbing;
+}
+
+.bead-hit {
+  pointer-events: all;
+}
+
+.rod-unit--interactive {
+  outline: none;
+}
+
+.rod-unit--interactive:focus,
+.rod-unit--interactive:focus-visible {
+  outline: none;
+}
+
+.rod-unit--interactive:focus-visible .rod-focus-ring {
+  opacity: 1 !important;
+}
+
+.rod-unit--interactive .bead--interactive:hover {
+  filter: drop-shadow(0 0 5px rgba(255, 203, 138, 0.3));
+}
+
+/* Page-level board containers give the SVG a little breathing room. */
+.stage-card__board,
+.lesson-stage__board,
+.flash-board-panel {
+  padding: 0 14px;
+}
+
+.soroban-board:not(.soroban-board--interactive) .soroban-svg {
+  pointer-events: none;
+}
